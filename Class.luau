@@ -3,9 +3,16 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
-local AnimId = "rbxassetid://92870689547775"
-local InstancesFolder = ReplicatedStorage.Movement.Instances
+local Config = _G.BruiserConfig
 local Effects = _G.BruiserEffects
+
+local AnimId = Config.AnimId
+local ParryWindow = Config.ParryWindow
+local CooldownDuration = Config.CooldownDuration
+local ParryStartSpeed = Config.ParryStartSpeed
+local ParryEndSpeed = Config.ParryEndSpeed
+
+local InstancesFolder = ReplicatedStorage.Movement.Instances
 
 local Plr = Players.LocalPlayer
 local Char, Hum, Animtr, Torso, ParryTrack
@@ -86,8 +93,8 @@ local function EndParry()
 	DebounceIdx += 1
 	local Idx = DebounceIdx
 
-	Effects.Cooldown(1)
-	task.wait(1)
+	Effects.Cooldown(CooldownDuration)
+	task.wait(CooldownDuration)
 
 	if not Disabled and Idx == DebounceIdx then
 		Debounce = false
@@ -100,18 +107,18 @@ local function StartParry()
 	end
 
 	Plr:SetAttribute("ParrySuccess", false)
-	SetSpeedMulti(-0.5)
+	SetSpeedMulti(ParryStartSpeed)
 	Hum:SetAttribute("UsingAbility", true)
 	ParryTrack:Play()
 	SetParrying(true)
 	Effects.PlayStart()
 
-	task.wait(0.65)
+	task.wait(ParryWindow)
 	if Disabled or not Parrying then
 		return
 	end
 
-	SetSpeedMulti(0.85)
+	SetSpeedMulti(ParryEndSpeed)
 	EndParry()
 end
 
@@ -163,6 +170,7 @@ local function KILLEVERYONE()
 
 	_G.BruiserClass = nil
 	_G.BruiserEffects = nil
+	_G.BruiserConfig = nil
 end
 
 Effects.SetupThis(Plr)
@@ -177,13 +185,13 @@ Track(GlobalConns, Plr.CharacterAdded:Connect(function(CharacterModel)
 	end
 end))
 
-Track(GlobalConns, UserInputService.InputBegan:Connect(function(Input, gpe)
+Track(GlobalConns, UserInputService.InputBegan:Connect(function(Input, GameProcessed)
 	if Input.KeyCode == Enum.KeyCode.KeypadFive then
 		KILLEVERYONE()
 		return
 	end
 
-	if Disabled or gpe then
+	if Disabled or GameProcessed then
 		return
 	end
 
