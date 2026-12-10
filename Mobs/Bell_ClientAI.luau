@@ -484,8 +484,9 @@ end
 local u315 = false
 
 local Config = _G.BruiserConfig
-if not Config then print("HELPPPPP bell")
-local Hitstopdur = Config.Hitstopdur or 0.06
+if not Config then print("No bell config bell") end
+local Hitstopdur = Config.Hitstopdur
+if not Hitstopdur then print("No Hitstop dur") end
 
 Parent.Touched:Connect(function(a1)
 	if u315 then
