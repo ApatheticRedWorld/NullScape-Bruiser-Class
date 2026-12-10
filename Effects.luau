@@ -1,7 +1,9 @@
 local Tween = game:GetService("TweenService")
 
-local ParryStart = "rbxassetid://136137646495303"
-local UltrakillParry = "rbxassetid://127238422624436"
+local Config = _G.BruiserConfig
+if not Config then print("Help bell plz") end
+local ParryStart = Config.ParryStart or "rbxassetid://136137646495303"
+local UltrakillParry = Config.UltrakillParry or "rbxassetid://127238422624436"
 
 local Effects = {
 	Torso = nil,
